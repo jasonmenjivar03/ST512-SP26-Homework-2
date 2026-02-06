@@ -177,11 +177,128 @@ $\hat{L_3}$ = 1.60
 
 $sd(\hat{L_3})$ = $\sqrt{196 * \frac{2}{20}}$ = 4.43
 
+## Problem 4
+
+```{r, echo=FALSE}
+radon_release<-c(80,83,83,85,75,75,79,79,74,73,76,77,67,72,74,74,62,62,67,69,60,61,64,66)
+diameter<-c(rep("0.37",4),rep("0.51",4),rep("0.71",4),rep("1.02",4),rep("1.40",4),rep("1.99",4))
+radon_data<-data.frame(radon_release,diameter)
+str(radon_data)
+
+
+regmodel <- lm(radon_release ~ diameter)
+res=regmodel$residuals
+fit=regmodel$fitted.values
+```
+
+**a**
+
+$Y_{ij} = \mu + \alpha_i + \varepsilon_{ij}$
+
+$Y_{ij}$ = percent radon released for the j-th observation a the i-th orifice diameter
+
+$\mu$ = overall mean radon release
+
+$\alpha_i$ = effect of the i-th orifice diameter
+
+$\varepsilon_{ij}$ = random error for observation j at level i
+
+Assumptions: constant variance, normality, independence
+
+**b**
+
+|                  |                            |      |
+|------------------|----------------------------|------|
+| Orifice Diameter | Point Estimate $\bar{Y_i}$ | SD   |
+| 0.37             | 82.75                      | 2.06 |
+| 0.51             | 77.00                      | 2.31 |
+| 0.71             | 75.00                      | 1.83 |
+| 1.02             | 71.75                      | 3.20 |
+| 1.40             | 65.00                      | 3.37 |
+| 1.99             | 62.75                      | 2.75 |
+
+**c**
+
+$SS_B$ = $4\sum (\bar{Y}_i - \bar{Y}_{..})^2$ = 1050.38)
+
+$SS_W$ = 91.25
+
+$MS_B$ = 210.08 , $MS_W$ = 5.07
+
+F = 41.44
+
+```{r}
+1-pf(41.44, 5,18) # p value 
+```
+
+At the 5% level, mean radon release differs across orifice diameter. Therefore, diameter significantly affects the percentage of radon released.
+
+**d**
+
+```{r}
+qqnorm(res)
+qqline(res)
+```
+
+The normality assumption is satisfied. 
+
+**e** 
+
+```{r}
+plot(fit, res, main= "Ragon Release Data", 
+     xlab="Predicted Radon Release", 
+     ylab="Residual", 
+     sub="Jason Menjivar"
+     )
+abline(h=0, col="red")
+```
+
+The residuals are centered around the red line. There is no obvious pattern. There is a roughly constant spread across predicted values. Passes the constant variance assumption. 
+
+**f**
+
+```{r}
+library(mvoutlier) 
+library(car)
+bartlett.test(radon_release ~ diameter)
+leveneTest(radon_release, diameter)
+
+```
+Both the Bartlett test and the Levene's Test prove that there is constant variance. 
+
+**g** 
+
+```{r}
+shapiro.test(resid(regmodel))
+```
+Shapiro test shows that our normality assumption is satisfied. 
+
+**h**
+
+```{r}
+model1=aov(radon_release~diameter)
+TukeyHSD(model1)
+
+pairwise.t.test(radon_release, diameter,p.adj="bonferroni")
+```
+
+Both Tukey and Bonferroni agree that there is no significant difference between: 
+
+$\bar{Y}_{0.37}$ and $\bar{Y}_{0.51}$
+
+$\bar{Y}_{0.51}$ and $\bar{Y}_{0.71}$
+
+$\bar{Y}_{0.51}$ and $\bar{Y}_{1.02}$
+
+$\bar{Y}_{0.71}$ and $\bar{Y}_{1.02}$
+
+$\bar{Y}_{1.40}$ and $\bar{Y}_{1.99}$
+
 ## R code inputs
 
 **Problem 1**
-
 ```{r}
+
 1-pf(7.04,2,9) # p value for anova table in problem 1
 
 qt(0.975, 9) # t stat for problem 1.b 
@@ -199,4 +316,17 @@ qf(0.95, 2, 9) # f value for scheffe's critical value in problem 1d
 1-pf(12.72, 3, 12)
 
 qt(0.975,12) # part b critical value 
+```
+
+```{r}
+radon_release<-c(80,83,83,85,75,75,79,79,74,73,76,77,67,72,74,74,62,62,67,69,60,61,64,66)
+diameter<-c(rep("0.37",4),rep("0.51",4),rep("0.71",4),rep("1.02",4),rep("1.40",4),rep("1.99",4))
+radon_data<-data.frame(radon_release,diameter)
+radon_data
+str(radon_data)
+
+
+regmodel <- lm(radon_release ~ diameter)
+res=regmodel$residuals
+fit=regmodel$fitted.values
 ```
