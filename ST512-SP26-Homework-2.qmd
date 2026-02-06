@@ -75,16 +75,81 @@ CI: (-32.04, -6.74)
 
 **e**
 
-HSD = Q * $\sqrt{MSE (\frac{1}{n_i} + \frac{1}{n_i'})}$ = 2.79 $\sqrt{16.01}$ = 11.16
+HSD = Q \* $\sqrt{MSE (\frac{1}{n_i} + \frac{1}{n_i'})}$ = 2.79 $\sqrt{16.01}$ = 11.16
 
-20g vs 30g: |36.75-29.75| = 7.00
+20g vs 30g: \|36.75-29.75\| = 7.00
 
-20g vs 40g: |44.75-29.75| = 15.00
+20g vs 40g: \|44.75-29.75\| = 15.00
 
-30g vs 40g: |44.75-36.75| = 8.00
+30g vs 40g: \|44.75-36.75\| = 8.00
 
-Only the 20g and 40g dosage levels differ significantly in mean bioactivity.
-The 30g dosage is not significantly different from either 20g or 40g at the 95% familywise level. 
+Only the 20g and 40g dosage levels differ significantly in mean bioactivity. The 30g dosage is not significantly different from either 20g or 40g at the 95% familywise level.
+
+## Problem 2
+
+**a**
+
+Hypothesis Test:
+
+$H_o: \mu_1 = \mu_2 = \mu_3 = \mu_4$; mixing techniques do not affect mean tensile strength
+
+$H_A$: at least one mean differs; mixing techniques does affect strength
+
+MSE = 12825.7
+
+$\bar{Y}_{..}$ = $\frac{11727.25}{2931.8125}$ = 2931.81
+
+$SS_B = n \sum(\bar{Y}_i - \bar{Y}_{..})^2$ = 489,740.19
+
+$MS_B$ = $\frac{SS_B}{df_B}$ = 489740.19/3 = 163246.7
+
+F = $\frac{MS_B}{MSE}$ = 12.7
+
+p-value = 0.00049
+
+The p-value is much smaller than 0.05, so there is strong evidence that mixing technique affects tensile strength.
+
+**b**
+
+$\bar{Y}_3 \pm t^* * s(\bar{Y}_3)$
+
+2933.75 $\pm$ 2.179 \* 56.65
+
+CI: (2810.31, 3057.19)
+
+**c**
+
+CI: $(\bar{Y}_1 -\bar{Y}_3) \pm t^* * SE)$
+
+CI: 37.25 $\pm$ 2.179 \* 80.08
+
+(-137.24,211.74)
+
+CI: $(\bar{Y}_3 -\bar{Y}_4) \pm t^* * SE)$
+
+CI: 267.5 $\pm$ 2.179 \* 80.08
+
+(93.01, 441.99)
+
+**d**
+
+Tukey CI: (-200.5, 275.0)
+
+Bonferroni: (-215.2, 289,7)
+
+Scheffe: (-221.9, 296.4)
+
+**e**
+
+Bonferroni MSD = 252.47
+
+**f** 
+
+Tukey HSD = 237.8
+
+**g**
+
+Scheffe MSD = 259.1
 
 ## R code inputs
 
@@ -100,4 +165,12 @@ qt(0.995,9)
 qt(0.991667, 9) # bonferroni's critical value in problem 1d 
 
 qf(0.95, 2, 9) # f value for scheffe's critical value in problem 1d
+```
+
+**Problem 2**
+
+```{r}
+1-pf(12.72, 3, 12)
+
+qt(0.975,12) # part b critical value 
 ```
