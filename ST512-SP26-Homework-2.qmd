@@ -1,0 +1,103 @@
+---
+title: "ST512-SP26-Homework-2"
+author: "Jason Menjivar-Hernandez"
+format: pdf
+editor: visual
+---
+
+## Problem 1
+
+![](images/clipboard-299874362.png){width="479"}
+
+**a**
+
+If using a standard confidence level of 5%, there is statistically significant evidence that bioactivity differs across dosage levels. Therefore, dosage levels affect bioactivity.
+
+**b**
+
+$\bar{x}$ = $\frac{147}{4}$ = 36.75
+
+$MS_E$ = 32.02
+
+SE = $\sqrt{\frac{MS_E}{n}}$ = $\sqrt{\frac{32.02}{4}}$ = 2.83
+
+$t_{0.025,9}$ = 2.262 (r code at end)
+
+CI: point estimate $\pm$ t\* x SE
+
+CI: 36.75 $\pm$ 2.262 x 2.83
+
+95% CI: (30.35, 43.15)
+
+**c**
+
+$\bar{x}_{20}$ = 29.75
+
+$\bar{x}_{40}$ = 44.75
+
+($\bar{x}_{20} - \bar{x}_{40}$) = -15.00
+
+SE = $\sqrt{MS_E (\frac{1}{n_{20}} + \frac{1}{n_{40}})}$ = 4.00
+
+$t^*_{0.005,9}$ = 3.25
+
+99% CI: -15.00 $\pm$ 3.25 \* 4.00
+
+99% CI: (-28.00, -2.00)
+
+**d**
+
+point estimate $\pm$ (critical value) \* ($\hat{SE}$) = -15.00 $\pm$ (critical value) \* (4.00)
+
+Tukey's
+
+Q = 2.79
+
+-15.00 $\pm$ (2.79) \* (4.00)
+
+CI: (-26.16,-3.84)
+
+Bonferroni's
+
+B = 2.93
+
+-15.00 $\pm$ (2.93) \* (4.00)
+
+CI: (-26.72, -3.28)
+
+Scheffe's
+
+s = 4.26
+
+-15.00 $\pm$ (4.26) \* (4.00)
+
+CI: (-32.04, -6.74)
+
+**e**
+
+HSD = Q * $\sqrt{MSE (\frac{1}{n_i} + \frac{1}{n_i'})}$ = 2.79 $\sqrt{16.01}$ = 11.16
+
+20g vs 30g: |36.75-29.75| = 7.00
+
+20g vs 40g: |44.75-29.75| = 15.00
+
+30g vs 40g: |44.75-36.75| = 8.00
+
+Only the 20g and 40g dosage levels differ significantly in mean bioactivity.
+The 30g dosage is not significantly different from either 20g or 40g at the 95% familywise level. 
+
+## R code inputs
+
+**Problem 1**
+
+```{r}
+1-pf(7.04,2,9) # p value for anova table in problem 1
+
+qt(0.975, 9) # t stat for problem 1.b 
+
+qt(0.995,9)
+
+qt(0.991667, 9) # bonferroni's critical value in problem 1d 
+
+qf(0.95, 2, 9) # f value for scheffe's critical value in problem 1d
+```
