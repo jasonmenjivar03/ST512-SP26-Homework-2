@@ -143,13 +143,39 @@ Scheffe: (-221.9, 296.4)
 
 Bonferroni MSD = 252.47
 
-**f** 
+**f**
 
 Tukey HSD = 237.8
 
 **g**
 
 Scheffe MSD = 259.1
+
+## Problem 3
+
+**Contrast 1**
+
+$L_1 = (1)\mu_1 + (-1/3)\mu_2 + (-1/3)\mu_3 + (-1/3)\mu_4$
+
+$\hat{L}_1 = 1.867$
+
+$sd(\hat{L_1})$ = $\sqrt{196 * \frac{4/3}{20}}$ = 3.62
+
+**Contrast 2**
+
+$L_2 = (1)\mu_2 + (-1/2)\mu_3 + (-1/2)\mu_4$
+
+$\hat{L}_2 = 1.60$
+
+$sd(\hat{L_2})$ = $\sqrt{196 * \frac{1.5}{20}}$ = 3.83
+
+**Contrast 3**
+
+$L_3 = (1)\mu_3 + (-1)\mu_4$
+
+$\hat{L_3}$ = 1.60
+
+$sd(\hat{L_3})$ = $\sqrt{196 * \frac{2}{20}}$ = 4.43
 
 ## R code inputs
 
